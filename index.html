@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FreeShelf – Programmi gratis per tutti</title>
+<meta name="description" content="FreeShelf: programmi gratuiti e open source, fatti da noi, per chi non può o non vuole pagare. Scaricali, usali e personalizzali come vuoi.">
+<meta property="og:title" content="FreeShelf – Programmi gratis per tutti">
+<meta property="og:description" content="Programmi gratuiti e open source, da scaricare e personalizzare. Nessun abbonamento, nessuna pubblicità.">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+  :root {
+    --carta: #f7f3ea;
+    --carta-2: #efe8d9;
+    --legno: #8a5a33;
+    --legno-scuro: #5e3b1f;
+    --inchiostro: #1f2420;
+    --tenue: #5b625c;
+    --verde: #1f6b4a;
+    --verde-scuro: #154d35;
+    --verde-chiaro: #dcefe4;
+    --ambra: #b7791f;
+    --ambra-chiaro: #fbecd0;
+    --bianco: #fffdf8;
+    --bordo: #ddd3c0;
+    --ombra: 0 1px 2px rgba(60, 40, 20, .06), 0 6px 18px rgba(60, 40, 20, .08);
+    --raggio: 14px;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; font-family: var(--sans); color: var(--inchiostro); background: var(--carta);
+    line-height: 1.6; font-size: 17px;
+  }
+  a { color: var(--verde); }
+  a:hover { color: var(--verde-scuro); }
+  .contenitore { max-width: 1120px; margin: 0 auto; padding: 0 22px; }
+  .salta { position: absolute; left: -999px; top: 8px; background: var(--verde); color: #fff; padding: 8px 14px; border-radius: 8px; z-index: 50; }
+  .salta:focus { left: 8px; }
+  :focus-visible { outline: 3px solid var(--ambra); outline-offset: 2px; border-radius: 6px; }
+
+  /* Testata */
+  header.testata { position: sticky; top: 0; z-index: 20; background: rgba(247, 243, 234, .92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--bordo); }
+  .barra { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 16px; }
+  .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--inchiostro); font-family: var(--serif); font-weight: 700; font-size: 1.45rem; letter-spacing: -.01em; }
+  .logo svg { width: 34px; height: 34px; }
+  .logo span em { font-style: normal; color: var(--verde); }
+  nav.menu { display: flex; gap: 6px; flex-wrap: wrap; }
+  nav.menu a { text-decoration: none; color: var(--tenue); font-weight: 600; font-size: .95rem; padding: 8px 12px; border-radius: 999px; }
+  nav.menu a:hover { background: var(--carta-2); color: var(--inchiostro); }
+
+  /* Apertura */
+  .apertura { padding: 64px 0 40px; }
+  .apertura .griglia { display: grid; grid-template-columns: 1.25fr .9fr; gap: 48px; align-items: center; }
+  .occhiello { display: inline-flex; align-items: center; gap: 8px; background: var(--verde-chiaro); color: var(--verde-scuro); font-weight: 700; font-size: .85rem; padding: 6px 12px; border-radius: 999px; letter-spacing: .02em; }
+  h1 { font-family: var(--serif); font-size: clamp(2.3rem, 5vw, 3.6rem); line-height: 1.08; margin: 18px 0 16px; letter-spacing: -.02em; }
+  h1 .sottolineato { background: linear-gradient(transparent 62%, var(--ambra-chiaro) 62%); padding: 0 4px; }
+  .apertura p.guida { font-size: 1.15rem; color: var(--tenue); max-width: 36em; margin: 0 0 26px; }
+  .ricerca { display: flex; gap: 10px; max-width: 560px; }
+  .ricerca input { flex: 1; font: inherit; padding: 14px 16px; border-radius: 12px; border: 2px solid var(--bordo); background: var(--bianco); color: var(--inchiostro); }
+  .ricerca input:focus { border-color: var(--verde); outline: none; box-shadow: 0 0 0 4px var(--verde-chiaro); }
+  .bottone { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font: inherit; font-weight: 700; border: 0; cursor: pointer; text-decoration: none; padding: 12px 18px; border-radius: 12px; background: var(--verde); color: #fff; transition: transform .08s ease, background .15s ease; }
+  .bottone:hover { background: var(--verde-scuro); color: #fff; }
+  .bottone:active { transform: translateY(1px); }
+  .bottone.secondario { background: var(--bianco); color: var(--inchiostro); border: 2px solid var(--bordo); }
+  .bottone.secondario:hover { border-color: var(--inchiostro); color: var(--inchiostro); }
+  .numeri { display: flex; gap: 28px; margin-top: 28px; flex-wrap: wrap; }
+  .numeri div { font-size: .9rem; color: var(--tenue); }
+  .numeri strong { display: block; font-family: var(--serif); font-size: 1.7rem; color: var(--inchiostro); line-height: 1.1; }
+
+  /* Illustrazione scaffale */
+  .scaffale { background: var(--bianco); border: 1px solid var(--bordo); border-radius: 20px; padding: 26px 24px 18px; box-shadow: var(--ombra); }
+  .ripiano { display: flex; align-items: flex-end; gap: 8px; height: 92px; padding: 0 10px; border-bottom: 10px solid var(--legno); border-radius: 0 0 4px 4px; margin-bottom: 22px; position: relative; }
+  .ripiano::after { content: ""; position: absolute; left: 0; right: 0; bottom: -14px; height: 4px; background: var(--legno-scuro); opacity: .35; border-radius: 4px; }
+  .libro { width: 26px; border-radius: 4px 4px 1px 1px; position: relative; }
+  .libro::before { content: ""; position: absolute; left: 5px; right: 5px; top: 12px; height: 3px; background: rgba(255, 255, 255, .55); border-radius: 2px; }
+  .libro.storto { transform: rotate(-9deg); transform-origin: bottom right; margin-left: 6px; }
+  .cartello { margin-left: auto; align-self: center; background: var(--ambra-chiaro); color: var(--legno-scuro); border: 2px dashed var(--ambra); font-weight: 800; font-size: .8rem; padding: 6px 10px; border-radius: 8px; transform: rotate(3deg); white-space: nowrap; }
+  .scaffale p { margin: 0; color: var(--tenue); font-size: .92rem; text-align: center; }
+
+  /* Sezioni */
+  section { padding: 56px 0; }
+  .titolo-sezione { display: flex; align-items: end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 22px; }
+  h2 { font-family: var(--serif); font-size: clamp(1.7rem, 3vw, 2.3rem); margin: 0; letter-spacing: -.01em; line-height: 1.15; }
+  .sotto { color: var(--tenue); margin: 6px 0 0; }
+
+  /* Filtri */
+  .filtri { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 22px; }
+  .filtro { font: inherit; font-size: .92rem; font-weight: 600; cursor: pointer; padding: 8px 14px; border-radius: 999px; border: 2px solid var(--bordo); background: var(--bianco); color: var(--inchiostro); }
+  .filtro[aria-pressed="true"] { background: var(--inchiostro); border-color: var(--inchiostro); color: var(--carta); }
+
+  /* Schede */
+  .catalogo { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+  .scheda { background: var(--bianco); border: 1px solid var(--bordo); border-radius: var(--raggio); box-shadow: var(--ombra); display: flex; flex-direction: column; overflow: hidden; }
+  .scheda .costa { height: 8px; }
+  .scheda .corpo { padding: 20px 20px 18px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+  .scheda .testa { display: flex; gap: 14px; align-items: center; }
+  .icona { width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; font-size: 1.7rem; flex: none; }
+  .scheda h3 { margin: 0; font-size: 1.2rem; line-height: 1.25; }
+  .categoria { font-size: .82rem; color: var(--tenue); font-weight: 600; }
+  .scheda p { margin: 0; color: var(--tenue); font-size: .97rem; }
+  .etichette { display: flex; gap: 6px; flex-wrap: wrap; margin-top: auto; padding-top: 6px; }
+  .etichetta { font-size: .78rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: var(--carta-2); color: var(--tenue); }
+  .etichetta.stato-prototipo { background: var(--ambra-chiaro); color: #7a4d0c; }
+  .etichetta.stato-stabile { background: var(--verde-chiaro); color: var(--verde-scuro); }
+  .scheda .azioni { display: flex; gap: 8px; padding: 0 20px 20px; }
+  .scheda .azioni .bottone { flex: 1; padding: 10px 12px; font-size: .95rem; }
+  .scheda.idea { border: 2px dashed var(--bordo); background: transparent; box-shadow: none; justify-content: center; }
+  .scheda.idea .corpo { align-items: flex-start; justify-content: center; }
+  .vuoto { display: none; text-align: center; padding: 36px; border: 2px dashed var(--bordo); border-radius: var(--raggio); color: var(--tenue); }
+
+  /* Come funziona */
+  .passi { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; counter-reset: passo; }
+  .passo { background: var(--bianco); border: 1px solid var(--bordo); border-radius: var(--raggio); padding: 22px; }
+  .passo::before { counter-increment: passo; content: counter(passo); display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--verde); color: #fff; font-weight: 800; margin-bottom: 12px; }
+  .passo h3 { margin: 0 0 6px; font-size: 1.1rem; }
+  .passo p { margin: 0; color: var(--tenue); font-size: .97rem; }
+
+  /* Chi siamo */
+  .fascia { background: var(--inchiostro); color: var(--carta); border-radius: 22px; padding: 44px; display: grid; grid-template-columns: 1.2fr 1fr; gap: 36px; }
+  .fascia h2 { color: #fff; }
+  .fascia p { color: #d7d2c6; }
+  .fascia ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; }
+  .fascia li { display: flex; gap: 12px; align-items: flex-start; color: #e9e4d8; }
+  .fascia li b { color: #fff; }
+  .spunta { flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--verde); display: grid; place-items: center; color: #fff; font-size: .8rem; font-weight: 800; margin-top: 2px; }
+
+  /* FAQ */
+  .faq { display: grid; gap: 10px; max-width: 820px; }
+  details { background: var(--bianco); border: 1px solid var(--bordo); border-radius: 12px; padding: 0 18px; }
+  summary { cursor: pointer; font-weight: 700; padding: 16px 0; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; font-size: 1.3rem; line-height: 1; color: var(--verde); }
+  details[open] summary::after { content: "–"; }
+  details p { margin: 0 0 16px; color: var(--tenue); }
+
+  /* Piè di pagina */
+  footer { border-top: 1px solid var(--bordo); padding: 34px 0 44px; color: var(--tenue); font-size: .92rem; margin-top: 30px; }
+  footer .colonne { display: grid; grid-template-columns: 1.4fr 1fr; gap: 28px; }
+  footer strong { color: var(--inchiostro); }
+
+  /* Finestra dettagli */
+  dialog { border: 0; border-radius: 20px; padding: 0; max-width: 720px; width: calc(100% - 28px); background: var(--bianco); color: var(--inchiostro); box-shadow: 0 30px 80px rgba(0, 0, 0, .3); }
+  dialog::backdrop { background: rgba(31, 36, 32, .55); }
+  .dialogo-testa { display: flex; gap: 16px; align-items: center; padding: 24px 24px 0; }
+  .dialogo-testa h3 { margin: 0; font-size: 1.5rem; font-family: var(--serif); }
+  .chiudi { margin-left: auto; align-self: flex-start; background: var(--carta-2); border: 0; width: 40px; height: 40px; border-radius: 50%; font-size: 1.3rem; cursor: pointer; color: var(--inchiostro); flex: none; }
+  .dialogo-corpo { padding: 14px 24px 26px; }
+  .dialogo-corpo h4 { margin: 22px 0 8px; font-size: 1rem; }
+  .dialogo-corpo ol, .dialogo-corpo ul { margin: 0; padding-left: 22px; color: var(--tenue); }
+  .dialogo-corpo li { margin-bottom: 5px; }
+  .dialogo-corpo code { font-family: var(--mono); font-size: .88em; background: var(--carta-2); padding: 1px 6px; border-radius: 5px; color: var(--inchiostro); }
+  .avviso { background: var(--ambra-chiaro); border-left: 4px solid var(--ambra); padding: 12px 14px; border-radius: 8px; color: #5c3b08; font-size: .93rem; margin-top: 18px; }
+  .dialogo-azioni { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 22px; }
+
+  @media (max-width: 860px) {
+    .apertura .griglia, .fascia, footer .colonne { grid-template-columns: 1fr; }
+    .passi { grid-template-columns: 1fr; }
+    .fascia { padding: 30px 24px; }
+    nav.menu a:not(.importante) { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<a class="salta" href="#programmi">Vai ai programmi</a>
+
+<header class="testata">
+  <div class="contenitore barra">
+    <a class="logo" href="#" aria-label="FreeShelf, torna all'inizio">
+      <svg viewBox="0 0 40 40" aria-hidden="true">
+        <rect x="4" y="33" width="32" height="4" rx="1.5" fill="#8a5a33"/>
+        <rect x="7" y="13" width="6" height="20" rx="1.2" fill="#1f6b4a"/>
+        <rect x="14" y="9" width="6" height="24" rx="1.2" fill="#b7791f"/>
+        <rect x="21" y="16" width="6" height="17" rx="1.2" fill="#3d7ea6"/>
+        <rect x="28" y="12" width="5" height="21" rx="1.2" fill="#a8483c" transform="rotate(8 30.5 33)"/>
+      </svg>
+      <span>Free<em>Shelf</em></span>
+    </a>
+    <nav class="menu" aria-label="Menu principale">
+      <a href="#programmi" class="importante">Programmi</a>
+      <a href="#come-funziona">Come funziona</a>
+      <a href="#chi-siamo">Chi siamo</a>
+      <a href="#domande">Domande</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="apertura">
+    <div class="contenitore griglia">
+      <div>
+        <span class="occhiello">● 100% gratis · open source · senza pubblicità</span>
+        <h1>Programmi utili, <span class="sottolineato">gratis per tutti</span>.</h1>
+        <p class="guida">Strumenti creati da noi e regalati a chi non può o non vuole pagare abbonamenti. Scaricali, usali e personalizzali come preferisci: il codice è aperto e tuo.</p>
+        <form class="ricerca" role="search" onsubmit="event.preventDefault(); document.getElementById('programmi').scrollIntoView();">
+          <label for="cerca" class="salta">Cerca un programma</label>
+          <input id="cerca" type="search" placeholder="Cerca un programma… (es. video, foto, bot)" autocomplete="off">
+          <button class="bottone" type="submit">Cerca</button>
+        </form>
+        <div class="numeri" aria-live="polite">
+          <div><strong id="num-programmi">–</strong>programmi</div>
+          <div><strong>0 €</strong>per sempre</div>
+          <div><strong>0</strong>pubblicità e cookie</div>
+        </div>
+      </div>
+      <div class="scaffale" aria-hidden="true">
+        <div class="ripiano">
+          <div class="libro" style="height:62px;background:#1f6b4a"></div>
+          <div class="libro" style="height:74px;background:#b7791f"></div>
+          <div class="libro" style="height:56px;background:#3d7ea6"></div>
+          <div class="libro storto" style="height:66px;background:#a8483c"></div>
+          <div class="cartello">GRATIS</div>
+        </div>
+        <div class="ripiano">
+          <div class="libro" style="height:70px;background:#6b4fa0"></div>
+          <div class="libro" style="height:58px;background:#1f6b4a"></div>
+          <div class="libro" style="height:76px;background:#2f3a33"></div>
+          <div class="libro" style="height:50px;background:#b7791f"></div>
+          <div class="libro" style="height:64px;background:#3d7ea6"></div>
+        </div>
+        <p>Uno scaffale di programmi: prendi quello che ti serve.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="programmi">
+    <div class="contenitore">
+      <div class="titolo-sezione">
+        <div>
+          <h2>Lo scaffale</h2>
+          <p class="sotto">Tutti i nostri programmi, gratuiti e con il codice aperto.</p>
+        </div>
+      </div>
+      <div class="filtri" id="filtri" role="group" aria-label="Filtra per categoria"></div>
+      <div class="catalogo" id="catalogo"></div>
+      <p class="vuoto" id="vuoto">Nessun programma trovato. Prova con un'altra parola, oppure <a id="link-idea-vuoto" href="#">suggeriscici un'idea</a>.</p>
+    </div>
+  </section>
+
+  <section id="come-funziona">
+    <div class="contenitore">
+      <div class="titolo-sezione"><div><h2>Come funziona</h2><p class="sotto">Nessuna registrazione, nessun pagamento, nessuna sorpresa.</p></div></div>
+      <div class="passi">
+        <div class="passo"><h3>Scegli</h3><p>Trova il programma che ti serve sullo scaffale e apri la scheda: dentro trovi cosa fa, cosa serve per usarlo e i suoi limiti.</p></div>
+        <div class="passo"><h3>Scarica</h3><p>Tutto il codice è su GitHub. Scarica lo zip con un clic oppure clona il progetto: è tuo, senza scadenze.</p></div>
+        <div class="passo"><h3>Personalizza</h3><p>Ogni programma ha un file di impostazioni da modificare come vuoi. Le istruzioni sono nel file README di ogni progetto.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="chi-siamo">
+    <div class="contenitore">
+      <div class="fascia">
+        <div>
+          <h2>Perché lo facciamo gratis</h2>
+          <p>Troppi strumenti utili costano un abbonamento al mese. Noi crediamo che chiunque debba poter usare un buon programma, anche senza soldi da spendere.</p>
+          <p>Siamo un piccolo gruppo di appassionati. Creiamo programmi, li mettiamo su questo scaffale e li regaliamo. Se ti sono utili, il modo migliore per ringraziarci è farli conoscere.</p>
+        </div>
+        <ul>
+          <li><span class="spunta">✓</span><span><b>Gratis per sempre.</b> Niente versioni "pro", niente prove a tempo.</span></li>
+          <li><span class="spunta">✓</span><span><b>Codice aperto.</b> Puoi leggere, controllare e modificare tutto.</span></li>
+          <li><span class="spunta">✓</span><span><b>I tuoi dati restano tuoi.</b> I programmi girano sul tuo computer; questo sito non usa cookie né tracciamento.</span></li>
+          <li><span class="spunta">✓</span><span><b>Onesti sui limiti.</b> Ogni scheda dice chiaramente cosa il programma non sa fare.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="domande">
+    <div class="contenitore">
+      <div class="titolo-sezione"><div><h2>Domande frequenti</h2></div></div>
+      <div class="faq">
+        <details><summary>È davvero tutto gratis?</summary><p>Sì. Tutti i programmi sono gratuiti e restano gratuiti. Alcuni potrebbero aver bisogno di servizi esterni (ad esempio un server o una scheda video): in quel caso lo scriviamo chiaramente nella scheda.</p></details>
+        <details><summary>Posso modificarli e usarli come voglio?</summary><p>Sì, nei limiti della licenza indicata in ogni progetto (di solito la licenza MIT, che permette quasi tutto: usare, modificare, condividere, anche per lavoro, purché resti la citazione degli autori).</p></details>
+        <details><summary>Sono sicuri da usare?</summary><p>Il codice è pubblico, quindi chiunque può controllarlo. Scarica i programmi solo da questo sito o dalle nostre pagine GitHub ufficiali: copie trovate altrove potrebbero essere state modificate.</p></details>
+        <details><summary>Ci sono garanzie?</summary><p>I programmi sono forniti "così come sono", senza garanzie di funzionamento o di risultato. Li testiamo con cura, ma possono contenere errori. Leggi sempre la sezione "Limiti" di ogni scheda.</p></details>
+        <details><summary>Ho trovato un problema o ho un'idea: come vi contatto?</summary><p>Apri una segnalazione ("issue") sulla pagina GitHub del progetto. Serve un account GitHub gratuito. Leggiamo tutto, anche se a volte rispondiamo con calma.</p></details>
+        <details><summary>Posso contribuire?</summary><p>Certo! Se sai programmare puoi proporre modifiche direttamente su GitHub. Se non sai programmare puoi comunque aiutare: segnalando errori, migliorando le istruzioni o facendo conoscere FreeShelf.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="contenitore colonne">
+    <div>
+      <strong>FreeShelf</strong> – programmi gratis per tutti.<br>
+      Tutti i programmi sono forniti "così come sono", senza alcuna garanzia, secondo la licenza indicata in ciascun progetto. I risultati prodotti dai programmi hanno valore indicativo e non costituiscono consulenza professionale né prova.
+    </div>
+    <div>
+      <strong>Trasparenza</strong><br>
+      Questo sito non usa cookie, pubblicità né strumenti di tracciamento.<br>
+      <a id="link-github" href="#">Il nostro GitHub</a> · <a id="link-idea" href="#">Suggerisci un programma</a>
+    </div>
+  </div>
+</footer>
+
+<dialog id="dettagli" aria-labelledby="dettagli-titolo">
+  <div class="dialogo-testa">
+    <div class="icona" id="dettagli-icona"></div>
+    <div>
+      <h3 id="dettagli-titolo"></h3>
+      <div class="categoria" id="dettagli-categoria"></div>
+    </div>
+    <button class="chiudi" type="button" aria-label="Chiudi" onclick="document.getElementById('dettagli').close()">×</button>
+  </div>
+  <div class="dialogo-corpo" id="dettagli-corpo"></div>
+</dialog>
+
+<script>
+/* =====================================================================
+   IMPOSTAZIONI DEL SITO
+   Cambia qui il nome dell'account/organizzazione GitHub, se diverso.
+   ===================================================================== */
+const GITHUB_ORG = "freeshelf-it";
+const REPO_SITO = GITHUB_ORG + ".github.io";
+
+/* =====================================================================
+   I PROGRAMMI DELLO SCAFFALE
+   Per aggiungere un programma, copia un blocco { ... } e modificalo.
+   - stato: "Prototipo" oppure "Stabile"
+   - repo: nome del repository su GitHub (dentro GITHUB_ORG)
+   ===================================================================== */
+const PROGRAMMI = [
+  {
+    id: "rilevatore-video-ai",
+    nome: "Rilevatore di video AI",
+    icona: "🎬",
+    colore: "#1f6b4a",
+    categoria: "Video e immagini",
+    stato: "Prototipo",
+    piattaforme: ["Telegram", "Python"],
+    breve: "Un bot Telegram che stima la probabilità che un video sia stato generato con l'intelligenza artificiale, e spiega il perché.",
+    descrizione: "Invia un video al tuo bot Telegram e ricevi una percentuale di probabilità che sia generato da AI, i motivi principali (deformazioni, texture troppo lisce, sfarfallio, metadati del file) e i fotogrammi più sospetti. Il modello lo addestri tu sui video che preferisci, con un notebook gratuito su Kaggle o Colab.",
+    requisiti: [
+      "Un account Telegram (per creare il bot con @BotFather)",
+      "Un account gratuito Kaggle o Google Colab per l'addestramento",
+      "Video reali e video generati da AI per addestrare il modello",
+      "Per tenere il bot sempre acceso: un computer o un server con Python"
+    ],
+    passi: [
+      "Scarica il progetto da GitHub",
+      "Apri il notebook <code>addestra_rilevatore.ipynb</code> su Kaggle o Colab e segui le celle",
+      "Crea il tuo bot con @BotFather e copia il token",
+      "Avvia il bot dall'ultima cella del notebook (oppure dal tuo computer)"
+    ],
+    limiti: [
+      "La stima è probabilistica: può sbagliare in entrambe le direzioni",
+      "Funziona bene solo con i tipi di video su cui l'hai addestrato",
+      "Accetta solo file video fino a 20 MB, non link dei social"
+    ],
+    avviso: "Il risultato non è una prova che un video sia vero o falso. Non usarlo per accusare o danneggiare nessuno.",
+    licenza: "MIT",
+    repo: "rilevatore-video-ai"
+  }
+];
+
+/* ===================================================================== */
+
+const COLORI_CHIARI = (hex) => hex + "1f";
+const urlRepo = (p) => `https://github.com/${GITHUB_ORG}/${p.repo}`;
+const urlZip = (p) => `https://github.com/${GITHUB_ORG}/${p.repo}/archive/refs/heads/main.zip`;
+const urlIdea = `https://github.com/${GITHUB_ORG}/${REPO_SITO}/issues/new?title=Idea%3A%20&body=Che%20programma%20ti%20servirebbe%3F%20Descrivilo%20qui.`;
+
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+let categoriaScelta = "Tutti";
+
+function testoRicerca(p) {
+  return [p.nome, p.breve, p.descrizione, p.categoria, ...(p.piattaforme || [])].join(" ").toLowerCase();
+}
+
+function disegnaFiltri() {
+  const categorie = ["Tutti", ...new Set(PROGRAMMI.map((p) => p.categoria))];
+  $("#filtri").innerHTML = categorie.map((c) =>
+    `<button class="filtro" type="button" aria-pressed="${c === categoriaScelta}" data-cat="${esc(c)}">${esc(c)}</button>`
+  ).join("");
+  $("#filtri").querySelectorAll(".filtro").forEach((b) => b.addEventListener("click", () => {
+    categoriaScelta = b.dataset.cat;
+    disegnaFiltri();
+    disegnaCatalogo();
+  }));
+}
+
+function disegnaCatalogo() {
+  const q = $("#cerca").value.trim().toLowerCase();
+  const visibili = PROGRAMMI.filter((p) =>
+    (categoriaScelta === "Tutti" || p.categoria === categoriaScelta) &&
+    (!q || q.split(/\s+/).every((parola) => testoRicerca(p).includes(parola)))
+  );
+  const schede = visibili.map((p) => `
+    <article class="scheda">
+      <div class="costa" style="background:${esc(p.colore)}"></div>
+      <div class="corpo">
+        <div class="testa">
+          <div class="icona" style="background:${COLORI_CHIARI(p.colore)}">${esc(p.icona)}</div>
+          <div><h3>${esc(p.nome)}</h3><div class="categoria">${esc(p.categoria)}</div></div>
+        </div>
+        <p>${esc(p.breve)}</p>
+        <div class="etichette">
+          <span class="etichetta stato-${esc(p.stato.toLowerCase())}">${esc(p.stato)}</span>
+          ${(p.piattaforme || []).map((x) => `<span class="etichetta">${esc(x)}</span>`).join("")}
+          <span class="etichetta">Licenza ${esc(p.licenza)}</span>
+        </div>
+      </div>
+      <div class="azioni">
+        <button class="bottone" type="button" data-apri="${esc(p.id)}">Dettagli</button>
+        <a class="bottone secondario" href="${urlRepo(p)}" target="_blank" rel="noopener">Codice</a>
+      </div>
+    </article>`).join("");
+  const idea = (categoriaScelta === "Tutti" && !q) ? `
+    <article class="scheda idea">
+      <div class="corpo">
+        <div class="icona" style="background:var(--carta-2)">💡</div>
+        <h3>Il prossimo programma?</h3>
+        <p>Dicci di cosa avresti bisogno: le idee più richieste finiscono sullo scaffale.</p>
+        <a class="bottone secondario" href="${urlIdea}" target="_blank" rel="noopener">Suggerisci un'idea</a>
+      </div>
+    </article>` : "";
+  $("#catalogo").innerHTML = schede + idea;
+  $("#vuoto").style.display = visibili.length ? "none" : "block";
+  $("#catalogo").querySelectorAll("[data-apri]").forEach((b) =>
+    b.addEventListener("click", () => apriDettagli(b.dataset.apri)));
+}
+
+function lista(voci, ordinata) {
+  const tag = ordinata ? "ol" : "ul";
+  return `<${tag}>${voci.map((v) => `<li>${v}</li>`).join("")}</${tag}>`;
+}
+
+function apriDettagli(id) {
+  const p = PROGRAMMI.find((x) => x.id === id);
+  if (!p) return;
+  $("#dettagli-icona").textContent = p.icona;
+  $("#dettagli-icona").style.background = COLORI_CHIARI(p.colore);
+  $("#dettagli-titolo").textContent = p.nome;
+  $("#dettagli-categoria").textContent = `${p.categoria} · ${p.stato} · Licenza ${p.licenza}`;
+  $("#dettagli-corpo").innerHTML = `
+    <p>${esc(p.descrizione)}</p>
+    <h4>Cosa ti serve</h4>${lista(p.requisiti.map(esc))}
+    <h4>Come iniziare</h4>${lista(p.passi, true)}
+    <h4>Limiti da sapere</h4>${lista(p.limiti.map(esc))}
+    ${p.avviso ? `<div class="avviso">⚠️ ${esc(p.avviso)}</div>` : ""}
+    <div class="dialogo-azioni">
+      <a class="bottone" href="${urlZip(p)}">⬇ Scarica (zip)</a>
+      <a class="bottone secondario" href="${urlRepo(p)}" target="_blank" rel="noopener">Vedi il codice e le istruzioni</a>
+    </div>`;
+  $("#dettagli").showModal();
+  history.replaceState(null, "", "#" + p.id);
+}
+
+$("#dettagli").addEventListener("close", () => {
+  if (PROGRAMMI.some((p) => "#" + p.id === location.hash)) history.replaceState(null, "", "#programmi");
+});
+$("#dettagli").addEventListener("click", (e) => { if (e.target.id === "dettagli") e.target.close(); });
+$("#cerca").addEventListener("input", disegnaCatalogo);
+
+$("#num-programmi").textContent = PROGRAMMI.length;
+$("#link-github").href = `https://github.com/${GITHUB_ORG}`;
+$("#link-idea").href = urlIdea;
+$("#link-idea-vuoto").href = urlIdea;
+$("#link-idea").target = $("#link-idea-vuoto").target = "_blank";
+
+disegnaFiltri();
+disegnaCatalogo();
+const daAprire = PROGRAMMI.find((p) => "#" + p.id === location.hash);
+if (daAprire) apriDettagli(daAprire.id);
+</script>
+</body>
+</html>
