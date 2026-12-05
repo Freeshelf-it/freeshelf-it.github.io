@@ -328,6 +328,36 @@ const REPO_SITO = GITHUB_ORG + ".github.io";
    ===================================================================== */
 const PROGRAMMI = [
   {
+    id: "cv-libero",
+    nome: "CV Libero",
+    icona: "📄",
+    colore: "#2f5bd3",
+    categoria: "Lavoro e documenti",
+    stato: "Stabile",
+    piattaforme: ["Browser", "Telefono"],
+    breve: "Crea un curriculum curato e scaricalo in PDF. Gratis davvero: niente filigrane, niente pagamento al download.",
+    descrizione: "Scrivi i tuoi dati e vedi subito il curriculum su un foglio A4. Scegli tra tre modelli (Moderno, Classico, Essenziale) e sei colori, aggiungi foto, lingue con i livelli europei e la frase sul consenso privacy. Il PDF ha testo vero, leggibile anche dai portali di lavoro. Tutto avviene nel tuo browser: i dati non arrivano a nessun server.",
+    requisiti: [
+      "Un browser qualsiasi, su computer o telefono",
+      "Nient'altro: niente account, niente installazione"
+    ],
+    passi: [
+      "Premi <b>Usa ora</b>",
+      "Compila le sezioni (oppure premi \"Prova con un esempio\" per vedere come funziona)",
+      "Scegli modello e colore",
+      "Premi <b>Scarica PDF</b> e scegli \"Salva come PDF\""
+    ],
+    limiti: [
+      "I dati restano solo nel browser che usi: per spostarli su un altro dispositivo usa \"Salva una copia dei dati\"",
+      "I font cambiano leggermente da un sistema all'altro",
+      "Per ora non crea la lettera di presentazione"
+    ],
+    avviso: "",
+    licenza: "MIT",
+    repo: "cv-libero",
+    app: "https://freeshelf-it.github.io/cv-libero/"
+  },
+  {
     id: "rilevatore-video-ai",
     nome: "Rilevatore di video AI",
     icona: "🎬",
@@ -410,8 +440,9 @@ function disegnaCatalogo() {
         </div>
       </div>
       <div class="azioni">
-        <button class="bottone" type="button" data-apri="${esc(p.id)}">Dettagli</button>
-        <a class="bottone secondario" href="${urlRepo(p)}" target="_blank" rel="noopener">Codice</a>
+        ${p.app ? `<a class="bottone" href="${esc(p.app)}">Usa ora</a>` : ""}
+        <button class="bottone ${p.app ? "secondario" : ""}" type="button" data-apri="${esc(p.id)}">Dettagli</button>
+        ${p.app ? "" : `<a class="bottone secondario" href="${urlRepo(p)}" target="_blank" rel="noopener">Codice</a>`}
       </div>
     </article>`).join("");
   const idea = (categoriaScelta === "Tutti" && !q) ? `
@@ -448,7 +479,7 @@ function apriDettagli(id) {
     <h4>Limiti da sapere</h4>${lista(p.limiti.map(esc))}
     ${p.avviso ? `<div class="avviso">⚠️ ${esc(p.avviso)}</div>` : ""}
     <div class="dialogo-azioni">
-      <a class="bottone" href="${urlZip(p)}">⬇ Scarica (zip)</a>
+      ${p.app ? `<a class="bottone" href="${esc(p.app)}">Usa ora, nel browser</a>` : `<a class="bottone" href="${urlZip(p)}">⬇ Scarica (zip)</a>`}
       <a class="bottone secondario" href="${urlRepo(p)}" target="_blank" rel="noopener">Vedi il codice e le istruzioni</a>
     </div>`;
   $("#dettagli").showModal();
