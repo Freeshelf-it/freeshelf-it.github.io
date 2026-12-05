@@ -335,6 +335,37 @@ const REPO_SITO = GITHUB_ORG + ".github.io";
    ===================================================================== */
 const PROGRAMMI = [
   {
+    id: "stima-forfettario",
+    nome: "Stima Forfettario",
+    icona: "🧾",
+    colore: "#14232b",
+    categoria: "Soldi e casa",
+    stato: "Stabile",
+    piattaforme: ["Browser", "Telefono", "Funziona offline"],
+    breve: "Per chi ha la partita IVA forfettaria: quanto ti resta, quanto mettere da parte ogni mese e quando si pagano imposta e contributi INPS.",
+    descrizione: "Rispondi a cinque domande (che lavoro fai, quanto incassi, dove versi i contributi, se hai l'imposta al 5% e se è il primo anno) e vedi subito l'imposta sostitutiva, i contributi INPS e quanto ti resta, anche al mese. Mostra il calcolo passo per passo, il calendario di saldo e acconti (con la \"botta\" del primo anno) e gli avvisi sulle soglie di 85.000 e 100.000 €. Ogni valore ha la sua fonte ufficiale: legge 190/2014, legge di bilancio 2026, circolari INPS 2026. I numeri restano sul tuo dispositivo.",
+    requisiti: [
+      "Un browser, su computer o telefono",
+      "Il tuo codice ATECO, se lo conosci (è nel certificato della partita IVA)"
+    ],
+    passi: [
+      "Premi <b>Usa ora</b>",
+      "Scegli la tua attività e scrivi quanto incassi in un anno",
+      "Rispondi alle domande su contributi, imposta al 5% e primo anno",
+      "Leggi lo scontrino a destra e scorri per il calcolo e le scadenze",
+      "Se vuoi, premi <b>Stampa o salva in PDF</b> e portalo al CAF o al commercialista"
+    ],
+    limiti: [
+      "Regole valide per i redditi 2026: vanno aggiornate ogni anno",
+      "Non copre più attività insieme, casse professionali (i contributi li inserisci tu), concordato e sconto del 50% per i nuovi artigiani e commercianti",
+      "Gli acconti sono stimati supponendo che l'anno dopo incassi lo stesso"
+    ],
+    avviso: "È una stima per orientarti, non un conto ufficiale e non è consulenza fiscale: prima di pagare fai controllare da un commercialista o da un CAF.",
+    licenza: "MIT",
+    repo: "stima-forfettario",
+    app: "https://freeshelf-it.github.io/stima-forfettario/"
+  },
+  {
     id: "taglia-e-verticalizza",
     nome: "Taglia e Verticalizza",
     icona: "📱",
