@@ -335,6 +335,37 @@ const REPO_SITO = GITHUB_ORG + ".github.io";
    ===================================================================== */
 const PROGRAMMI = [
   {
+    id: "fattura-facile",
+    nome: "Fattura Facile",
+    icona: "🧾",
+    colore: "#1d2521",
+    categoria: "Soldi e casa",
+    stato: "Stabile",
+    piattaforme: ["Browser", "Computer consigliato", "Funziona offline"],
+    breve: "La fattura elettronica per chi è in regime forfettario: file XML pronto da caricare gratis sul portale dell'Agenzia, senza abbonamento.",
+    descrizione: "Scrivi una volta i tuoi dati, poi per ogni fattura scegli il cliente e scrivi gli importi. Fattura Facile prepara il file XML nel formato ufficiale FatturaPA con tutto quello che serve al forfettario: regime RF19, niente IVA con la dicitura di legge, bollo virtuale da 2 € sopra 77,47 €, rivalsa INPS del 4% se sei in Gestione separata, IBAN e scadenza. Prima di scaricarlo lo controlla sullo schema ufficiale, così non ti torna indietro scartato per un errore di formato. Ti dà anche la copia di cortesia da mandare al cliente, l'archivio delle fatture con il totale dell'anno e una copia di sicurezza. Tutto resta sul tuo dispositivo.",
+    requisiti: [
+      "Partita IVA in regime forfettario",
+      "SPID, CIE o CNS per caricare il file sul portale Fatture e Corrispettivi (gratis)"
+    ],
+    passi: [
+      "Premi <b>Usa ora</b> e inserisci una volta i tuoi dati",
+      "Scrivi il cliente (privato o azienda) e cosa hai fatto, con gli importi",
+      "Premi <b>Crea e scarica il file XML</b>: viene controllato e scaricato",
+      "Caricalo sul portale <b>Fatture e Corrispettivi</b> dell'Agenzia delle Entrate",
+      "Manda al cliente la <b>copia di cortesia</b> in PDF"
+    ],
+    limiti: [
+      "Non invia la fattura da solo: il file lo carichi tu sul portale (è gratis)",
+      "Non fa fatture alla Pubblica Amministrazione, a clienti esteri né note di credito",
+      "Le fatture restano solo nel browser che usi: scarica ogni tanto la copia di sicurezza"
+    ],
+    avviso: "Non è consulenza fiscale: se hai dubbi su come fatturare una prestazione, chiedi a un commercialista o a un CAF.",
+    licenza: "MIT",
+    repo: "fattura-facile",
+    app: "https://freeshelf-it.github.io/fattura-facile/"
+  },
+  {
     id: "stima-forfettario",
     nome: "Stima Forfettario",
     icona: "🧾",
