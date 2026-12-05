@@ -91,6 +91,15 @@
 
   /* Sezioni */
   section { padding: 56px 0; }
+  .contatori { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .contatore { background: #fff; border: 1px solid var(--carta-2); border-radius: 14px; padding: 22px 22px 18px; }
+  .contatore strong { display: block; font-family: var(--serif); font-size: clamp(2.2rem, 5vw, 3.2rem); line-height: 1; color: var(--inchiostro); font-variant-numeric: tabular-nums; }
+  .contatore span { display: block; margin-top: 8px; font-weight: 600; }
+  .contatore small { display: block; color: var(--tenue); font-size: .88rem; margin-top: 2px; }
+  .contatore.sostegno { background: var(--verde-chiaro); border-color: #bcdcc9; }
+  .contatore.sostegno a { color: var(--verde-scuro); font-weight: 600; }
+  .nota-numeri { color: var(--tenue); font-size: .88rem; margin-top: 12px; }
+  @media (max-width: 760px) { .contatori { grid-template-columns: 1fr; } }
   .titolo-sezione { display: flex; align-items: end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 22px; }
   h2 { font-family: var(--serif); font-size: clamp(1.7rem, 3vw, 2.3rem); margin: 0; letter-spacing: -.01em; line-height: 1.15; }
   .sotto { color: var(--tenue); margin: 6px 0 0; }
@@ -260,6 +269,18 @@
     </div>
   </section>
 
+  <section id="numeri">
+    <div class="contenitore">
+      <div class="titolo-sezione"><div><h2>FreeShelf in numeri</h2><p class="sotto">Aggiornati in tempo reale, contati in forma anonima.</p></div></div>
+      <div class="contatori" aria-live="polite">
+        <div class="contatore"><strong id="n-visite">–</strong><span>visite</span><small>pagine aperte sullo scaffale e nei programmi</small></div>
+        <div class="contatore"><strong id="n-usi">–</strong><span>volte che un programma è stato usato</span><small>una volta per visita, quando si comincia a lavorarci</small></div>
+        <div class="contatore sostegno"><strong id="n-sostenitori">–</strong><span>sostenitori</span><small>su GitHub Sponsors · <a href="https://github.com/sponsors/Freeshelf-it">diventa il prossimo</a></small></div>
+      </div>
+      <p class="nota-numeri">Contiamo con <a href="https://www.goatcounter.com/">GoatCounter</a>, open source: niente cookie, niente dati personali, solo quale pagina è stata aperta. I numeri sono pubblici su <a href="https://freeshelf.goatcounter.com">freeshelf.goatcounter.com</a>.</p>
+    </div>
+  </section>
+
   <section id="chi-siamo">
     <div class="contenitore">
       <div class="fascia">
@@ -271,7 +292,7 @@
         <ul>
           <li><span class="spunta">✓</span><span><b>Gratis per sempre.</b> Niente versioni "pro", niente prove a tempo.</span></li>
           <li><span class="spunta">✓</span><span><b>Codice aperto.</b> Puoi leggere, controllare e modificare tutto.</span></li>
-          <li><span class="spunta">✓</span><span><b>I tuoi dati restano tuoi.</b> I programmi girano sul tuo computer; questo sito non usa cookie né tracciamento.</span></li>
+          <li><span class="spunta">✓</span><span><b>I tuoi dati restano tuoi.</b> I programmi girano sul tuo computer e i tuoi file non lasciano il dispositivo. Nessun cookie e nessun dato personale: contiamo solo visite e utilizzi, in forma anonima.</span></li>
           <li><span class="spunta">✓</span><span><b>Onesti sui limiti.</b> Ogni scheda dice chiaramente cosa il programma non sa fare.</span></li>
         </ul>
       </div>
@@ -282,6 +303,7 @@
     <div class="contenitore">
       <div class="titolo-sezione"><div><h2>Domande frequenti</h2></div></div>
       <div class="faq">
+        <details><summary>Contate chi usa i programmi?</summary><p>Contiamo solo dei numeri anonimi: quante pagine vengono aperte e quante volte un programma viene usato. Per farlo usiamo GoatCounter, un servizio open source che non usa cookie e non raccoglie dati personali. Non inviamo mai i tuoi testi, i tuoi file o i dati che scrivi nei programmi. I conteggi sono pubblici su <a href="https://freeshelf.goatcounter.com">freeshelf.goatcounter.com</a>.</p></details>
         <details><summary>È davvero tutto gratis?</summary><p>Sì. Tutti i programmi sono gratuiti e restano gratuiti. Alcuni potrebbero aver bisogno di servizi esterni (ad esempio un server o una scheda video): in quel caso lo scriviamo chiaramente nella scheda.</p></details>
         <details><summary>Posso modificarli e usarli come voglio?</summary><p>Sì, nei limiti della licenza indicata in ogni progetto (di solito la licenza MIT, che permette quasi tutto: usare, modificare, condividere, anche per lavoro, purché resti la citazione degli autori).</p></details>
         <details><summary>Sono sicuri da usare?</summary><p>Il codice è pubblico, quindi chiunque può controllarlo. Scarica i programmi solo da questo sito o dalle nostre pagine GitHub ufficiali: copie trovate altrove potrebbero essere state modificate.</p></details>
@@ -301,7 +323,7 @@
     </div>
     <div>
       <strong>Trasparenza</strong><br>
-      Questo sito non usa cookie, pubblicità né strumenti di tracciamento.<br>
+      Questo sito non usa cookie né pubblicità. Contiamo visite e utilizzi in forma anonima, senza dati personali.<br>
       <a id="link-github" href="#">Il nostro GitHub</a> · <a id="link-idea" href="#">Suggerisci un programma</a>
     </div>
   </div>
@@ -844,6 +866,28 @@ disegnaFiltri();
 disegnaCatalogo();
 const daAprire = PROGRAMMI.find((p) => "#" + p.id === location.hash);
 if (daAprire) apriDettagli(daAprire.id);
+
+/* ---------- FreeShelf in numeri ---------- */
+(async () => {
+  const GC = "https://freeshelf.goatcounter.com/counter/";
+  const leggi = async percorso => { try { const r = await fetch(GC + encodeURIComponent(percorso) + ".json"); if (!r.ok) return 0; const d = await r.json(); return parseInt(String(d.count).replace(/\D/g, ""), 10) || 0; } catch (e) { return null; } };
+  const mostra = (id, n) => {
+    const el = document.getElementById(id); if (n === null) { el.textContent = "–"; return; }
+    const fine = n, t0 = performance.now(), dur = matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 900;
+    const passo = t => { const k = dur ? Math.min(1, (t - t0) / dur) : 1; el.textContent = Math.round(fine * (1 - Math.pow(1 - k, 3))).toLocaleString("it-IT"); if (k < 1) requestAnimationFrame(passo); };
+    requestAnimationFrame(passo);
+  };
+  const app = PROGRAMMI.filter(p => p.app && p.app.startsWith("https://freeshelf-it.github.io/")).map(p => p.repo);
+  const [totale, ...usi] = await Promise.all([leggi("TOTAL"), ...app.map(a => leggi("uso-" + a))]);
+  const sommaUsi = usi.reduce((a, b) => a + (b || 0), 0);
+  mostra("n-usi", usi.every(u => u === null) ? null : sommaUsi);
+  mostra("n-visite", totale === null ? null : Math.max(0, totale - (window.FS_TOTALE_INCLUDE_USI ? sommaUsi : 0)));
+  let sostenitori = null;
+  try { const r = await fetch("https://sponsors.ecosyste.ms/api/v1/accounts/freeshelf-it"); if (r.ok) { const d = await r.json(); sostenitori = d.active_sponsors_count ?? null; } } catch (e) {}
+  if (sostenitori === null) { try { const d = await (await fetch("sostenitori.json", { cache: "no-cache" })).json(); sostenitori = d.sostenitori; } catch (e) {} }
+  mostra("n-sostenitori", sostenitori);
+})();
 </script>
+<script src="conta.js" defer></script>
 </body>
 </html>

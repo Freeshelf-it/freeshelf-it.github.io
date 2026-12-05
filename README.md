@@ -21,7 +21,7 @@ Se l'organizzazione non si chiama `freeshelf-it`, cambia la riga `const GITHUB_O
 
 ## Privacy
 
-Il sito non usa cookie, font esterni, pubblicità né strumenti di tracciamento.
+Il sito non usa cookie, font esterni né pubblicità. Conta visite e utilizzi in forma anonima con GoatCounter (open source, senza dati personali): i numeri sono pubblici su https://freeshelf.goatcounter.com.
 
 ## Licenza
 
