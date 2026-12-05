@@ -335,6 +335,36 @@ const REPO_SITO = GITHUB_ORG + ".github.io";
    ===================================================================== */
 const PROGRAMMI = [
   {
+    id: "leggimi",
+    nome: "Leggimi",
+    icona: "🔊",
+    colore: "#1d1b26",
+    categoria: "Studio e accessibilità",
+    stato: "Stabile",
+    piattaforme: ["Browser", "Telefono", "Funziona offline"],
+    breve: "Ti legge ad alta voce testi, PDF, Word, ePub e foto di pagine, evidenziando la frase. Tante voci a scelta, anche offline, e audio in MP3.",
+    descrizione: "Incolla un testo o apri un file: Leggimi lo legge ad alta voce ed evidenzia frase e parola, così si segue con gli occhi. Puoi scegliere tra le voci del tuo dispositivo (su Edge e Chrome anche voci naturali) e tre voci FreeShelf italiane che funzionano senza internet: Paola, Serena e Riccardo. Con queste puoi anche salvare la lettura in MP3, per ascoltarla dove vuoi. Velocità regolabile, carattere per la dislessia, sfondi colorati, riga guida. Utile per studiare, per chi ha dislessia o problemi di vista, per ascoltare documenti mentre si fa altro.",
+    requisiti: [
+      "Un browser aggiornato, su computer o telefono",
+      "Le voci FreeShelf si scaricano la prima volta (da 28 a 64 MB), poi restano salvate"
+    ],
+    passi: [
+      "Premi <b>Usa ora</b>",
+      "Incolla un testo o premi <b>Apri un file</b> (PDF, Word, ePub, foto…)",
+      "Tocca il nome della voce in basso per sceglierne un'altra",
+      "Premi il pulsante giallo e ascolta; tocca una frase per partire da lì"
+    ],
+    limiti: [
+      "Le voci del dispositivo cambiano da un telefono o computer all'altro",
+      "I PDF fatti di sole immagini vanno prima passati in Scanner Tascabile",
+      "L'MP3 si può creare solo con le voci FreeShelf"
+    ],
+    avviso: "",
+    licenza: "MIT (con componenti GPL 3 per la fonetica)",
+    repo: "leggimi",
+    app: "https://freeshelf-it.github.io/leggimi/"
+  },
+  {
     id: "scanner-tascabile",
     nome: "Scanner Tascabile",
     icona: "📄",
