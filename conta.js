@@ -3,8 +3,7 @@
    1. una visita quando si apre una pagina (si invia solo il percorso, es. "/cv-libero/");
    2. un utilizzo, una volta per visita, quando qualcuno comincia davvero a usare un programma
       (scrive o sceglie un file, scarica un risultato o stampa).
-   Non invia: testo, file, nomi, indirizzi della pagina dopo "?" o "#", provenienza, dimensioni dello schermo.
-   I numeri sono pubblici: https://freeshelf.goatcounter.com */
+   Non invia: testo, file, nomi, indirizzi della pagina dopo "?" o "#", provenienza, dimensioni dello schermo. */
 (() => {
   const SITO = "https://freeshelf.goatcounter.com/count";
   const io = document.currentScript;
