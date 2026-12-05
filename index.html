@@ -335,6 +335,36 @@ const REPO_SITO = GITHUB_ORG + ".github.io";
    ===================================================================== */
 const PROGRAMMI = [
   {
+    id: "scanner-tascabile",
+    nome: "Scanner Tascabile",
+    icona: "📄",
+    colore: "#3d3a9e",
+    categoria: "Lavoro e documenti",
+    stato: "Stabile",
+    piattaforme: ["Browser", "Telefono", "Funziona offline"],
+    breve: "Fotografa documenti e ricevute: li raddrizza, toglie le ombre e crea un PDF con il testo ricercabile (OCR in italiano).",
+    descrizione: "Scatta o scegli le foto dei fogli: Scanner Tascabile trova i bordi, raddrizza la prospettiva ritrovando le proporzioni vere (un A4 torna A4), rende bianca la carta e nero l'inchiostro anche con la luce storta. Poi crea un PDF in A4 con il testo invisibile ricercabile: puoi cercare, selezionare e copiare le parole. Pagine da riordinare, ruotare e togliere; testo copiabile; pagine anche in JPG. Tutto nel browser, nessuna foto viene caricata.",
+    requisiti: [
+      "Un browser aggiornato, meglio sul telefono per scattare direttamente",
+      "La prima volta che leggi il testo scarica circa 6 MB, poi resta salvato"
+    ],
+    passi: [
+      "Premi <b>Usa ora</b>, poi <b>Scatta una foto</b> o scegli dalla galleria",
+      "Controlla la pagina; se il foglio è tagliato male, premi \"Sistema i bordi\"",
+      "Scegli l'aspetto (Documento, Grigi, Bianco e nero)",
+      "Premi <b>Crea il PDF</b>"
+    ],
+    limiti: [
+      "Il testo scritto a mano viene letto male o per niente",
+      "Con foto mosse o buie il riconoscimento del testo sbaglia qualche parola",
+      "Una foto per pagina: non separa due pagine fotografate insieme"
+    ],
+    avviso: "",
+    licenza: "MIT",
+    repo: "scanner-tascabile",
+    app: "https://freeshelf-it.github.io/scanner-tascabile/"
+  },
+  {
     id: "via-lo-sfondo",
     nome: "Via lo Sfondo",
     icona: "✂️",
