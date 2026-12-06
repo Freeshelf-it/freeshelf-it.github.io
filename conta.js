@@ -8,6 +8,12 @@
   const SITO = "https://freeshelf.goatcounter.com/count";
   const io = document.currentScript;
   const app = io && io.dataset.app; // es. "fattura-facile"; assente sulla pagina principale
+  // Per non contare le proprie visite (chi gestisce il sito): aprire una volta una pagina con #non-contarmi alla fine
+  // dell'indirizzo; con #contarmi si torna a essere contati. Vale per tutti i programmi, su quel browser.
+  try {
+    if (location.hash === "#non-contarmi") { localStorage.setItem("freeshelf-non-contare", "1"); history.replaceState(null, "", location.pathname + location.search); }
+    if (location.hash === "#contarmi") { localStorage.removeItem("freeshelf-non-contare"); history.replaceState(null, "", location.pathname + location.search); }
+  } catch (e) {}
   if (navigator.webdriver || /^(localhost|127\.|\[::1\])/.test(location.hostname) || location.protocol === "file:") return;
   try { if (localStorage.getItem("freeshelf-non-contare") === "1") return; } catch (e) {}
 
