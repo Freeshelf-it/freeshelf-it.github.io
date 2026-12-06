@@ -357,6 +357,38 @@ const REPO_SITO = GITHUB_ORG + ".github.io";
    ===================================================================== */
 const PROGRAMMI = [
   {
+    id: "traduci-documenti",
+    nome: "Traduci Documenti",
+    icona: "🌍",
+    colore: "#2f4bf0",
+    categoria: "Lavoro e documenti",
+    stato: "Stabile",
+    piattaforme: ["Browser", "Telefono"],
+    breve: "Traduci un testo o un documento intero con l'originale a fronte. Il Word tradotto esce con la stessa impaginazione. 36 lingue, il file resta sul tuo dispositivo.",
+    descrizione: "Incolli un testo o apri un documento: Word, PowerPoint, LibreOffice, PDF, ePub, sottotitoli o la foto di un foglio. Traduci Documenti riconosce la lingua e mette ogni paragrafo tradotto accanto al suo originale, con lo stesso numero, come in un libro con il testo a fronte. Puoi correggere la traduzione prima di scaricarla: Word, PowerPoint e LibreOffice tornano con titoli, tabelle, immagini e intestazioni al loro posto, i sottotitoli con gli stessi tempi. 36 lingue, tra cui inglese, rumeno, albanese, ucraino, arabo, cinese e bengalese. Su Chrome ed Edge usa il traduttore integrato nel browser, altrove un modello open source: il testo non viene mai mandato a nessuno.",
+    requisiti: [
+      "Un testo o un documento (Word, PowerPoint, ODT, PDF, ePub, SRT, foto di un foglio)",
+      "Un browser aggiornato: con Chrome o Edge sul computer è più veloce"
+    ],
+    passi: [
+      "Premi <b>Usa ora</b> e incolla il testo, oppure premi <b>Apri un documento</b>",
+      "Controlla le lingue in alto: quella dell'originale viene riconosciuta da sola",
+      "Premi <b>Traduci</b> e guarda i paragrafi tradotti comparire accanto all'originale",
+      "Se vuoi, clicca su un paragrafo tradotto e correggilo",
+      "Premi <b>Scarica Word</b> (o il formato del tuo file), oppure <b>Stampa a fronte</b>"
+    ],
+    limiti: [
+      "È una traduzione automatica: per uffici, tribunali e consolati di solito serve una traduzione giurata",
+      "Nei documenti ogni paragrafo prende la formattazione del suo inizio (un grassetto a metà frase si perde)",
+      "Fuori da Chrome ed Edge per computer la prima volta scarica circa 130 MB per coppia di lingue",
+      "I PDF fatti di immagini vanno fotografati e aperti come foto"
+    ],
+    avviso: "",
+    licenza: "MIT",
+    repo: "traduci-documenti",
+    app: "https://freeshelf-it.github.io/traduci-documenti/"
+  },
+  {
     id: "pulisci-audio",
     nome: "Pulisci Audio",
     icona: "🎙️",
