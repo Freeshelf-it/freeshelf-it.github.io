@@ -222,7 +222,7 @@
         <div class="numeri" aria-live="polite">
           <div><strong id="num-programmi">–</strong>programmi</div>
           <div><strong>0 €</strong>per sempre</div>
-          <div><a href="risparmio/" style="color:inherit;text-decoration:none"><strong>fino a 1.600 €</strong><span style="text-decoration:underline">all’anno risparmiati</span></a></div>
+          <div><a href="risparmio/" style="color:inherit;text-decoration:none"><strong>fino a 1.700 €</strong><span style="text-decoration:underline">all’anno risparmiati</span></a></div>
           <div><strong>0</strong>pubblicità e cookie</div>
         </div>
       </div>
@@ -359,6 +359,35 @@ const REPO_SITO = GITHUB_ORG + ".github.io";
    - repo: nome del repository su GitHub (dentro GITHUB_ORG)
    ===================================================================== */
 const PROGRAMMI = [
+  {
+    id: "ripassa",
+    nome: "Ripassa",
+    icona: "🗂️",
+    colore: "#3046ff",
+    categoria: "Studio e accessibilità",
+    stato: "Stabile",
+    piattaforme: ["Browser", "Telefono"],
+    breve: "Flashcard e quiz per studiare: ripetizione spaziata come Anki, modalità Impara, Test e Abbinamenti come Quizlet. Importi i tuoi mazzi e li condividi con un link.",
+    descrizione: "Crei le carte scrivendole, incollando gli appunti (riconosce da solo trattini, due punti e tabulazioni), da un PDF o da Word, oppure le fai scrivere a un modello AI che gira sul tuo computer. Poi studi in quattro modi: Ripassa ti ripropone ogni carta proprio quando stai per dimenticarla (algoritmo FSRS, lo stesso di Anki), Impara passa dalla scelta multipla alla risposta scritta, Test ti dà un voto in decimi e Abbinamenti è una sfida contro il tempo. Importi i mazzi di Anki e Quizlet e li condividi con i compagni con un semplice link. Legge le carte ad alta voce, anche in inglese e francese, e funziona offline.",
+    requisiti: [
+      "Un browser qualsiasi, anche sul telefono",
+      "Per creare le carte con l'AI: un computer con Chrome o Edge aggiornati e 3 GB liberi"
+    ],
+    passi: [
+      "Premi <b>Usa ora</b> e poi <b>Nuovo mazzo</b>, oppure prova un mazzo d'esempio",
+      "Scrivi le carte o premi <b>Incolla dagli appunti</b>",
+      "Apri il mazzo e scegli <b>Ripassa</b>, <b>Impara</b>, <b>Test</b> o <b>Abbinamenti</b>",
+      "Per i compagni premi <b>Condividi</b> e manda il link"
+    ],
+    limiti: [
+      "Mazzi e progressi restano nel browser che usi: per cambiare dispositivo usa Condividi o Esporta",
+      "Da Anki arrivano i testi delle carte, non immagini e suoni"
+    ],
+    avviso: "",
+    licenza: "MIT",
+    repo: "ripassa",
+    app: "https://freeshelf-it.github.io/ripassa/"
+  },
   {
     id: "traduci-latino-greco",
     nome: "Latino e Greco",

@@ -88,6 +88,11 @@ const TESTI = {
     perche: "Chi ha pagato la spesa, chi deve quanto a chi: Conti di Casa tiene i conti di coinquilini, famiglia e viaggi tra amici, si condivide con un link e non chiede di iscriversi.",
     quando: "Splitwise conviene se volete vedere le spese aggiornate in tempo reale su tutti i telefoni senza rimandarvi il link."
   },
+  "ripassa": {
+    slug: "quizlet", chi: "Quizlet Plus", cerca: "studiare con flashcard, quiz e ripetizione spaziata",
+    perche: "Su Quizlet le modalità Impara e Test complete sono dietro l'abbonamento. Ripassa le dà gratis, insieme alla ripetizione spaziata di Anki: importi i tuoi set da Quizlet o Anki e li condividi con i compagni con un link.",
+    quando: "Quizlet resta comodo se vuoi i milioni di set già pronti creati da altri studenti e le spiegazioni dei libri di testo."
+  },
   "traduci-latino-greco": {
     slug: "vocabolario-latino-online", chi: "un vocabolario di latino online a pagamento", a: "a un vocabolario di latino a pagamento", di: "di un vocabolario di latino a pagamento", cerca: "tradurre e analizzare una versione di latino o greco",
     perche: "Per una versione di latino o greco servono il lemma, il paradigma e l'analisi di ogni forma. Latino e Greco li mostra toccando la parola, scrive una bozza di traduzione con l'AI e legge il testo con la pronuncia scolastica o restituita.",
