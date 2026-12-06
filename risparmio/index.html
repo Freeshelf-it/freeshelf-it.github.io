@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quanto risparmi con FreeShelf – calcolatore</title>
+<meta name="description" content="Scegli i programmi di FreeShelf che usi e scopri quanto risparmi al mese e all'anno rispetto alle app a pagamento che sostituiscono: Acrobat, Speechify, CapCut, Loom, DeepL e altre. Prezzi verificati, con le fonti.">
+<meta property="og:title" content="Quanto risparmi con FreeShelf">
+<meta property="og:description" content="Fino a 1.600 € l'anno di abbonamenti che non paghi più. Scegli i programmi che usi e fai il conto.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://freeshelf-it.github.io/risparmio/">
+<meta property="og:image" content="https://freeshelf-it.github.io/risparmio/anteprima.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="it_IT">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<style>
+  :root {
+    --carta: #f7f3ea; --carta-2: #efe8d9; --legno: #8a5a33; --legno-scuro: #5e3b1f;
+    --inchiostro: #1f2420; --tenue: #5b625c; --verde: #1f6b4a; --verde-scuro: #154d35; --verde-chiaro: #dcefe4;
+    --ambra: #b7791f; --ambra-chiaro: #fbecd0; --bianco: #fffdf8; --bordo: #ddd3c0; --rosso: #a8483c;
+    --ombra: 0 1px 2px rgba(60, 40, 20, .06), 0 6px 18px rgba(60, 40, 20, .08);
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    --scontrino: ui-monospace, "SF Mono", Menlo, Consolas, "Courier New", monospace;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: var(--sans); color: var(--inchiostro); background: var(--carta); line-height: 1.6; font-size: 17px; }
+  a { color: var(--verde); }
+  a:hover { color: var(--verde-scuro); }
+  :focus-visible { outline: 3px solid var(--ambra); outline-offset: 2px; border-radius: 6px; }
+  .contenitore { max-width: 1120px; margin: 0 auto; padding: 0 22px; }
+
+  header.testata { border-bottom: 1px solid var(--bordo); background: rgba(247, 243, 234, .92); }
+  .barra { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 16px; }
+  .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--inchiostro); font-family: var(--serif); font-weight: 700; font-size: 1.45rem; }
+  .logo svg { width: 34px; height: 34px; }
+  .logo em { font-style: normal; color: var(--verde); }
+  .torna { text-decoration: none; color: var(--tenue); font-weight: 600; font-size: .95rem; padding: 8px 12px; border-radius: 999px; }
+  .torna:hover { background: var(--carta-2); color: var(--inchiostro); }
+
+  .apertura { padding: 52px 0 26px; }
+  h1 { font-family: var(--serif); font-size: clamp(2.2rem, 5vw, 3.4rem); line-height: 1.08; margin: 0 0 14px; letter-spacing: -.02em; max-width: 16em; }
+  .apertura p { font-size: 1.15rem; color: var(--tenue); max-width: 40em; margin: 0; }
+
+  .banco { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 36px; align-items: start; padding-bottom: 40px; }
+
+  /* scelte */
+  .profili { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 18px; align-items: center; }
+  .profili > span { font-weight: 700; font-size: .95rem; margin-right: 4px; }
+  .profilo { font: inherit; font-size: .92rem; font-weight: 600; cursor: pointer; padding: 7px 14px; border-radius: 999px; border: 2px solid var(--bordo); background: var(--bianco); color: var(--inchiostro); }
+  .profilo:hover { border-color: var(--inchiostro); }
+  .profilo[aria-pressed="true"] { background: var(--inchiostro); border-color: var(--inchiostro); color: var(--carta); }
+  .modo { display: inline-flex; background: var(--carta-2); border-radius: 12px; padding: 4px; margin-bottom: 18px; gap: 4px; }
+  .modo button { font: inherit; font-size: .92rem; font-weight: 600; border: 0; background: transparent; padding: 7px 14px; border-radius: 9px; cursor: pointer; color: var(--tenue); }
+  .modo button[aria-pressed="true"] { background: var(--bianco); color: var(--inchiostro); box-shadow: var(--ombra); }
+
+  .lista { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+  .voce label { display: grid; grid-template-columns: 26px 1fr auto; gap: 4px 14px; align-items: center; background: var(--bianco); border: 1px solid var(--bordo); border-radius: 14px; padding: 14px 18px; cursor: pointer; transition: border-color .12s; }
+  .voce label:hover { border-color: var(--legno); }
+  .voce input { width: 20px; height: 20px; accent-color: var(--verde); margin: 0; grid-row: span 2; }
+  .voce .nome { font-weight: 700; }
+  .voce .contro { grid-column: 2; color: var(--tenue); font-size: .93rem; }
+  .voce .prezzo { grid-row: 1 / span 2; grid-column: 3; text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; }
+  .voce .prezzo small { display: block; font-weight: 400; color: var(--tenue); font-size: .8rem; }
+  .voce input:checked ~ .prezzo { color: var(--verde-scuro); }
+  .voce:has(input:checked) label { border-color: var(--verde); box-shadow: inset 3px 0 0 var(--verde); }
+
+  /* lo scontrino */
+  .scontrino-zona { position: sticky; top: 18px; }
+  .scontrino { background: #fff; font-family: var(--scontrino); font-size: 14px; line-height: 1.5; color: #2a2a2a; padding: 26px 24px 30px; box-shadow: var(--ombra);
+    -webkit-mask: radial-gradient(circle 7px at 50% 100%, transparent 98%, #000) 0 0 / 18px 100% repeat-x;
+    mask: radial-gradient(circle 7px at 50% 100%, transparent 98%, #000) 0 0 / 18px 100% repeat-x; padding-bottom: 38px; }
+  .scontrino .titolo { text-align: center; font-weight: 700; letter-spacing: .08em; }
+  .scontrino .data { text-align: center; color: #777; font-size: 12.5px; margin-bottom: 10px; }
+  .scontrino hr { border: 0; border-top: 1.5px dashed #bbb; margin: 10px 0; }
+  .scontrino .riga { display: flex; justify-content: space-between; gap: 12px; }
+  .scontrino .riga span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .scontrino .righe .riga span:last-child { text-decoration: line-through; color: #999; }
+  .scontrino .vuota { color: #888; text-align: center; padding: 8px 0; }
+  .scontrino .pagare { font-weight: 700; }
+  .scontrino .risparmio { margin-top: 14px; background: var(--verde-chiaro); color: var(--verde-scuro); border-radius: 6px; padding: 12px 12px 10px; text-align: center; font-family: var(--sans); }
+  .scontrino .risparmio small { display: block; font-size: 13px; font-weight: 600; }
+  .scontrino .risparmio strong { display: block; font-family: var(--serif); font-size: 2.5rem; line-height: 1.05; font-variant-numeric: tabular-nums; }
+  .scontrino .risparmio .anno { font-size: 15px; font-weight: 700; margin-top: 2px; }
+  .scontrino .grazie { text-align: center; margin-top: 14px; color: #666; font-size: 12.5px; }
+  .condividi { display: flex; gap: 8px; margin-top: 14px; }
+  .bottone { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font: inherit; font-weight: 700; border: 0; cursor: pointer; text-decoration: none; padding: 11px 16px; border-radius: 12px; background: var(--verde); color: #fff; flex: 1; font-size: .95rem; }
+  .bottone:hover { background: var(--verde-scuro); color: #fff; }
+  .bottone.secondario { background: var(--bianco); color: var(--inchiostro); border: 2px solid var(--bordo); }
+  .bottone.secondario:hover { border-color: var(--inchiostro); color: var(--inchiostro); }
+
+  /* sotto */
+  section.note { padding: 26px 0 30px; border-top: 1px solid var(--bordo); }
+  .note h2 { font-family: var(--serif); font-size: clamp(1.5rem, 2.6vw, 2rem); margin: 0 0 10px; }
+  .colonne { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; }
+  .note p { color: var(--tenue); margin: 0 0 12px; max-width: 40em; }
+  .fonti { font-size: .92rem; color: var(--tenue); padding-left: 20px; margin: 0; }
+  .fonti li { margin-bottom: 4px; }
+  footer { border-top: 1px solid var(--bordo); padding: 26px 0 40px; color: var(--tenue); font-size: .92rem; }
+
+  @media (max-width: 900px) {
+    .banco { grid-template-columns: 1fr; }
+    .scontrino-zona { position: static; order: -1; }
+    .colonne { grid-template-columns: 1fr; }
+  }
+  @media print {
+    header, .profili, .modo, .lista, .condividi, section.note, footer, .apertura p { display: none; }
+    .banco { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<header class="testata">
+  <div class="contenitore barra">
+    <a class="logo" href="../" aria-label="FreeShelf, vai allo scaffale">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="33" width="32" height="4" rx="1.5" fill="#8a5a33"/><rect x="7" y="13" width="6" height="20" rx="1.2" fill="#1f6b4a"/><rect x="14" y="9" width="6" height="24" rx="1.2" fill="#b7791f"/><rect x="21" y="16" width="6" height="17" rx="1.2" fill="#3d7ea6"/><rect x="28" y="12" width="5" height="21" rx="1.2" fill="#a8483c" transform="rotate(8 30.5 33)"/></svg>
+      <span>Free<em>Shelf</em></span>
+    </a>
+    <a class="torna" href="../#programmi">Torna allo scaffale</a>
+  </div>
+</header>
+
+<main>
+  <section class="apertura">
+    <div class="contenitore">
+      <h1>Quanto risparmi usando FreeShelf?</h1>
+      <p>Spunta i programmi che usi: lo scontrino mostra gli abbonamenti che non paghi più, al mese e all’anno. I prezzi sono quelli delle app a pagamento più diffuse, verificati a dicembre 2026.</p>
+    </div>
+  </section>
+
+  <div class="contenitore banco">
+    <div>
+      <div class="profili" role="group" aria-label="Scegli un profilo">
+        <span>Parti da:</span>
+      </div>
+      <div class="modo" role="group" aria-label="Come pagheresti gli abbonamenti">
+        <button type="button" data-modo="annuale" aria-pressed="true">Abbonamento annuale</button>
+        <button type="button" data-modo="mensile" aria-pressed="false">Mese per mese</button>
+      </div>
+      <ul class="lista" id="lista"></ul>
+    </div>
+
+    <aside class="scontrino-zona" aria-label="Il tuo risparmio">
+      <div class="scontrino" id="scontrino">
+        <div class="titolo">FREESHELF</div>
+        <div class="data" id="data"></div>
+        <div class="riga"><span>Abbonamento</span><span>€/mese</span></div>
+        <hr>
+        <div class="righe" id="righe"></div>
+        <hr>
+        <div class="riga"><span>Totale abbonamenti</span><span id="tot-listino">0,00</span></div>
+        <div class="riga pagare"><span>Da pagare con FreeShelf</span><span>0,00</span></div>
+        <div class="risparmio" aria-live="polite">
+          <small>Risparmi</small>
+          <strong id="tot-mese">0 €</strong>
+          <small>al mese</small>
+          <div class="anno" id="tot-anno">0 € all’anno</div>
+        </div>
+        <div class="grazie">Grazie e arrivederci.<br>Nessuno scontrino è stato stampato.</div>
+      </div>
+      <div class="condividi">
+        <button class="bottone" type="button" id="condividi">Condividi</button>
+        <a class="bottone secondario" href="../#programmi">Apri i programmi</a>
+      </div>
+    </aside>
+  </div>
+
+  <section class="note">
+    <div class="contenitore colonne">
+      <div>
+        <h2>Come abbiamo fatto il conto</h2>
+        <p>Per ogni programma abbiamo preso l’app a pagamento più conosciuta che fa la stessa cosa e il suo piano più economico per una persona. “Abbonamento annuale” è il prezzo dell’anno diviso per 12; “Mese per mese” è quanto paghi senza vincoli, che di solito costa di più.</p>
+        <p>I prezzi in dollari sono contati come se fossero euro, per semplicità: il conto è un po’ arrotondato per eccesso. I prezzi cambiano spesso e alcuni piani hanno sconti per studenti o per il primo anno.</p>
+        <p>Non sono nel conto Stima Forfettario, Lettere Pronte e Abbonamenti in Chiaro: fanno risparmiare soldi in altri modi (una consulenza in meno, un rimborso ottenuto, un abbonamento dimenticato scoperto), ma non sostituiscono un’app precisa.</p>
+      </div>
+      <div>
+        <h2>Le fonti dei prezzi</h2>
+        <ol class="fonti" id="fonti"></ol>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="contenitore">
+    <strong>FreeShelf</strong> – programmi gratis per tutti. I marchi citati appartengono ai rispettivi proprietari e servono solo a confrontare i prezzi; FreeShelf non è collegato a nessuno di loro. Le cifre sono indicative.
+  </div>
+</footer>
+
+<script>
+// [programma, link, alternativa a pagamento, €/mese con l'annuale, €/mese pagando mese per mese, fonte, nota]
+const VOCI = [
+  ["cassetta-pdf", "Cassetta PDF", "Adobe Acrobat", 18.45, 24.39, "https://www.adobe.com/it/acrobat/plans.html", "Acrobat Standard annuale; Acrobat Pro"],
+  ["leggimi", "Leggimi", "Speechify Premium", 11.58, 29, "https://speechify.com/it/pricing", "139 $ l’anno oppure 29 $ al mese"],
+  ["cv-libero", "CV Libero", "Zety", 5.95, 28.11, "https://www.kickresume.com/it/centro-assistenza/kickresume-vs-zety/", "5,95 $ al mese con l’annuale; 25,95 $ ogni 4 settimane"],
+  ["sottotitoli-facili", "Sottotitoli Facili", "TurboScribe", 10, 20, "https://turboscribe.ai/pricing", "120 $ l’anno oppure 20 $ al mese"],
+  ["taglia-e-verticalizza", "Taglia e Verticalizza", "CapCut Standard / Pro", 9.99, 19.99, "https://www.androidauthority.com/i-am-ditching-capcut-3545614/", "piani da 9,99 $ e 19,99 $ al mese"],
+  ["pulisci-audio", "Pulisci Audio", "Adobe Firefly Pro (ex Podcast Premium)", 16.99, 19.99, "https://helpx.adobe.com/podcast/adobe-podcast-premium-plan-change-faq.html", "16,99 $ con l’annuale, 19,99 $ al mese"],
+  ["registra-schermo", "Registra Schermo", "Loom Business", 15, 18, "https://www.atlassian.com/software/loom/pricing", "15 $ con l’annuale, 18 $ al mese"],
+  ["qr-per-sempre", "QR per Sempre", "QR “dinamici” di QR Code Generator", 11.08, 12, "https://uk.trustpilot.com/review/www.qr-code-generator.com?page=2", "circa 133 $ l’anno dopo la prova"],
+  ["scanner-tascabile", "Scanner Tascabile", "CamScanner Premium", 4.17, 10.99, "https://apps.apple.com/it/app/id388627783", "49,99 $ l’anno; 10,99 € al mese"],
+  ["fattura-facile", "Fattura Facile", "Fatture in Cloud Forfettari", 4.88, 9.76, "https://www.fattureincloud.it/costo/", "48 € + IVA il primo anno, 96 € + IVA dal rinnovo"],
+  ["via-lo-sfondo", "Via lo Sfondo", "remove.bg Lite", 8.10, 9, "https://www.remove.bg/pricing", "40 immagini al mese"],
+  ["traduci-documenti", "Traduci Documenti", "DeepL Pro", 8.99, 8.99, "https://www.deepl.com/it/pro", "piano per una persona"],
+  ["converti-tutto", "Converti Tutto", "CloudConvert", 8, 8, "https://cloudconvert.com/pricing", "1.000 minuti di conversione al mese"],
+  ["conti-di-casa", "Conti di Casa", "Splitwise Pro", 3.33, 4.99, "https://apps.apple.com/it/app/splitwise/id458023433", "39,99 $ l’anno oppure 4,99 $ al mese"],
+  ["fototessera", "Fototessera", "Cabina fototessera, 2 volte l’anno", 0.83, 1.33, "https://www.passportphotosnap.com/it/blog/costo-fototessera", "5–8 € a volta"]
+];
+const PROFILI = {
+  "Studente": ["leggimi", "traduci-documenti", "scanner-tascabile", "sottotitoli-facili", "cassetta-pdf", "cv-libero"],
+  "Partita IVA": ["fattura-facile", "cassetta-pdf", "registra-schermo", "traduci-documenti", "qr-per-sempre", "via-lo-sfondo"],
+  "Creator": ["taglia-e-verticalizza", "pulisci-audio", "via-lo-sfondo", "registra-schermo", "sottotitoli-facili", "converti-tutto"],
+  "Famiglia": ["conti-di-casa", "scanner-tascabile", "fototessera", "traduci-documenti", "converti-tutto"],
+  "Tutti": VOCI.map(v => v[0])
+};
+const $ = s => document.querySelector(s);
+// l'italiano non mette il punto nelle migliaia a 4 cifre (1648): lo aggiungiamo noi, come si scrive sui prezzi
+const euro = (n, dec = 2) => { const [i, d] = n.toFixed(dec).split("."); return i.replace(/\B(?=(\d{3})+(?!\d))/g, ".") + (d ? "," + d : ""); };
+let modo = "annuale";
+
+// la scelta si può condividere: ?p=leggimi,cv-libero&m=mensile
+const qs = new URLSearchParams(location.search);
+const scelti = new Set((qs.get("p") || PROFILI["Studente"].join(",")).split(",").filter(id => VOCI.some(v => v[0] === id)));
+if (qs.get("m") === "mensile") modo = "mensile";
+
+const lista = $("#lista");
+for (const [id, nome, alt, a, m] of VOCI) {
+  const li = document.createElement("li"); li.className = "voce";
+  li.innerHTML = `<label><input type="checkbox" value="${id}"><span class="nome">${nome}</span><span class="contro">invece di ${alt}</span><span class="prezzo" data-a="${a}" data-m="${m}"></span></label>`;
+  li.querySelector("input").checked = scelti.has(id);
+  li.querySelector("input").addEventListener("change", e => { e.target.checked ? scelti.add(id) : scelti.delete(id); segnaProfilo(); aggiorna(); });
+  lista.append(li);
+}
+const profiliBox = $(".profili");
+for (const nome of Object.keys(PROFILI)) {
+  const b = document.createElement("button"); b.type = "button"; b.className = "profilo"; b.textContent = nome; b.dataset.p = nome;
+  b.addEventListener("click", () => {
+    scelti.clear(); PROFILI[nome].forEach(id => scelti.add(id));
+    lista.querySelectorAll("input").forEach(i => i.checked = scelti.has(i.value));
+    segnaProfilo(); aggiorna();
+  });
+  profiliBox.append(b);
+}
+function segnaProfilo() {
+  profiliBox.querySelectorAll(".profilo").forEach(b => {
+    const p = PROFILI[b.dataset.p];
+    b.setAttribute("aria-pressed", p.length === scelti.size && p.every(id => scelti.has(id)));
+  });
+}
+document.querySelectorAll(".modo button").forEach(b => b.addEventListener("click", () => {
+  modo = b.dataset.modo;
+  document.querySelectorAll(".modo button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  aggiorna();
+}));
+document.querySelectorAll(".modo button").forEach(x => x.setAttribute("aria-pressed", x.dataset.modo === modo));
+
+function aggiorna() {
+  let tot = 0; const righe = [];
+  for (const [id, nome, alt, a, m] of VOCI) {
+    const p = modo === "annuale" ? a : m;
+    const el = lista.querySelector(`.prezzo[data-a="${a}"][data-m="${m}"]`);
+    if (el) el.innerHTML = `${euro(p)} €<small>al mese</small>`;
+    if (!scelti.has(id)) continue;
+    tot += p;
+    righe.push(`<div class="riga"><span>${alt.split(" (")[0]}</span><span>${euro(p)}</span></div>`);
+  }
+  $("#righe").innerHTML = righe.length ? righe.join("") : `<div class="vuota">Spunta i programmi che usi</div>`;
+  $("#tot-listino").textContent = euro(tot);
+  $("#tot-mese").textContent = euro(Math.round(tot), 0) + " €";
+  $("#tot-anno").textContent = euro(Math.round(tot * 12), 0) + " € all’anno";
+  const p = new URLSearchParams({ p: [...scelti].join(","), ...(modo === "mensile" ? { m: "mensile" } : {}) });
+  history.replaceState(null, "", "?" + p);
+}
+$("#data").textContent = new Date().toLocaleDateString("it-IT", { day: "2-digit", month: "2-digit", year: "numeric" }) + "  ·  prezzi di dic. 2026";
+$("#fonti").innerHTML = VOCI.map(([id, nome, alt, a, m, url, nota]) => `<li><a href="${url}" rel="noopener">${alt}</a>: ${nota} (al posto di ${nome})</li>`).join("");
+$("#condividi").addEventListener("click", async () => {
+  const testo = `Con i programmi gratuiti di FreeShelf risparmio ${$("#tot-mese").textContent} al mese di abbonamenti (${$("#tot-anno").textContent}).`;
+  try { if (navigator.share) { await navigator.share({ title: "Quanto risparmi con FreeShelf", text: testo, url: location.href }); return; } } catch (e) { return; }
+  try { await navigator.clipboard.writeText(testo + " " + location.href); $("#condividi").textContent = "Link copiato"; setTimeout(() => $("#condividi").textContent = "Condividi", 2000); }
+  catch (e) { prompt("Copia il link:", location.href); }
+});
+segnaProfilo(); aggiorna();
+</script>
+<script src="../conta.js" defer></script>
+</body>
+</html>
