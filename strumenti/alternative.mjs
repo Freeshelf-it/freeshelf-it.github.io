@@ -88,6 +88,11 @@ const TESTI = {
     perche: "Chi ha pagato la spesa, chi deve quanto a chi: Conti di Casa tiene i conti di coinquilini, famiglia e viaggi tra amici, si condivide con un link e non chiede di iscriversi.",
     quando: "Splitwise conviene se volete vedere le spese aggiornate in tempo reale su tutti i telefoni senza rimandarvi il link."
   },
+  "sticker-studio": {
+    slug: "app-sticker-whatsapp", chi: "le app di sticker a pagamento", a: "alle app di sticker a pagamento", di: "delle app di sticker a pagamento", cerca: "fare sticker per WhatsApp e Telegram dalle proprie foto",
+    perche: "Molte app di sticker sono piene di pubblicità e chiedono abbonamenti settimanali per togliere la filigrana o creare più sticker. Sticker Studio toglie lo sfondo da solo sul tuo telefono, aggiunge bordo e scritte e scarica sticker pronti per WhatsApp e Telegram, senza filigrana e senza limiti.",
+    quando: "Le app restano comode se vuoi sticker animati o i pacchetti già pronti fatti da altri."
+  },
   "accordatore": {
     slug: "guitartuna", chi: "GuitarTuna", cerca: "accordare la chitarra e usare il metronomo",
     perche: "Su GuitarTuna l'accordatore base è gratis, ma metronomo, accordature extra e altri strumenti stanno nell'abbonamento, con richieste di pagamento frequenti. Accordatore e Metronomo ha tutto gratis e senza pubblicità: chitarra, basso, ukulele, violino e altri, metronomo completo, diapason e allenamento dell'orecchio.",

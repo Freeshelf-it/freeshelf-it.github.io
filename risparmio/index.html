@@ -6,7 +6,7 @@
 <title>Quanto risparmi con FreeShelf – calcolatore</title>
 <meta name="description" content="Scegli i programmi di FreeShelf che usi e scopri quanto risparmi al mese e all'anno rispetto alle app a pagamento che sostituiscono: Acrobat, Speechify, CapCut, Loom, DeepL e altre. Prezzi verificati, con le fonti.">
 <meta property="og:title" content="Quanto risparmi con FreeShelf">
-<meta property="og:description" content="Fino a 1.800 € l'anno di abbonamenti che non paghi più. Scegli i programmi che usi e fai il conto.">
+<meta property="og:description" content="Fino a 1.900 € l'anno di abbonamenti che non paghi più. Scegli i programmi che usi e fai il conto.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://freeshelf-it.github.io/risparmio/">
 <meta property="og:image" content="https://freeshelf-it.github.io/risparmio/anteprima.jpg">
@@ -211,12 +211,13 @@ const VOCI = [
   ["separa-voce", "Separa Voce", "Moises Premium", 3.33, 5.99, "https://apppricinglab.com/iap/apple/1515796612", "39,99 $ l'anno o 5,99 $ al mese, prezzi USA"],
   ["mappe-concettuali", "Mappe Concettuali", "Mindomo Premium", 6, 6, "https://www.g2.com/products/mindomo/pricing", "72 € l'anno"],
   ["accordatore", "Accordatore e Metronomo", "GuitarTuna Tools", 2.33, 5.99, "https://apps.apple.com/be/app/id527588389", "27,99 € l'anno o 5,99 € al mese"],
+  ["sticker-studio", "Sticker Studio", "WhatSticker Premium", 3.33, 9.99, "https://apps.apple.com/app/id1147094379", "39,99 $ l'anno o 9,99 $ al mese, prezzi USA"],
   ["fototessera", "Fototessera", "Cabina fototessera, 2 volte l’anno", 0.83, 1.33, "https://www.passportphotosnap.com/it/blog/costo-fototessera", "5–8 € a volta"]
 ];
 const PROFILI = {
-  "Studente": ["mappe-concettuali", "ripassa", "leggimi", "traduci-latino-greco", "traduci-documenti", "scanner-tascabile", "sottotitoli-facili", "cassetta-pdf", "cv-libero"],
+  "Studente": ["mappe-concettuali", "sticker-studio", "ripassa", "leggimi", "traduci-latino-greco", "traduci-documenti", "scanner-tascabile", "sottotitoli-facili", "cassetta-pdf", "cv-libero"],
   "Partita IVA": ["fattura-facile", "cassetta-pdf", "registra-schermo", "traduci-documenti", "qr-per-sempre", "via-lo-sfondo"],
-  "Creator": ["taglia-e-verticalizza", "pulisci-audio", "separa-voce", "accordatore", "via-lo-sfondo", "registra-schermo", "sottotitoli-facili", "converti-tutto"],
+  "Creator": ["sticker-studio", "taglia-e-verticalizza", "pulisci-audio", "separa-voce", "accordatore", "via-lo-sfondo", "registra-schermo", "sottotitoli-facili", "converti-tutto"],
   "Famiglia": ["conti-di-casa", "scanner-tascabile", "fototessera", "traduci-documenti", "converti-tutto"],
   "Tutti": VOCI.map(v => v[0])
 };
