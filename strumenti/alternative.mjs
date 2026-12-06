@@ -88,6 +88,11 @@ const TESTI = {
     perche: "Chi ha pagato la spesa, chi deve quanto a chi: Conti di Casa tiene i conti di coinquilini, famiglia e viaggi tra amici, si condivide con un link e non chiede di iscriversi.",
     quando: "Splitwise conviene se volete vedere le spese aggiornate in tempo reale su tutti i telefoni senza rimandarvi il link."
   },
+  "accordatore": {
+    slug: "guitartuna", chi: "GuitarTuna", cerca: "accordare la chitarra e usare il metronomo",
+    perche: "Su GuitarTuna l'accordatore base è gratis, ma metronomo, accordature extra e altri strumenti stanno nell'abbonamento, con richieste di pagamento frequenti. Accordatore e Metronomo ha tutto gratis e senza pubblicità: chitarra, basso, ukulele, violino e altri, metronomo completo, diapason e allenamento dell'orecchio.",
+    quando: "GuitarTuna resta comodo se vuoi le lezioni e i giochi per imparare gli accordi o le canzoni da suonare insieme."
+  },
   "mappe-concettuali": {
     slug: "mindomo", chi: "Mindomo Premium", cerca: "fare mappe concettuali e mentali per studiare",
     perche: "Con Mindomo gratis hai poche mappe; per farne quante vuoi serve l'abbonamento. Mappe Concettuali non ha limiti, crea la mappa dagli appunti, ha i caratteri per la dislessia e la lettura ad alta voce, e scarica il PDF senza filigrana.",
