@@ -294,5 +294,5 @@ ${[...new Set(urls)].map(u => `  <url><loc>${u}</loc><lastmod>${OGGI}</lastmod><
 </urlset>
 `;
 fs.writeFileSync(path.join(RADICE, "sitemap.xml"), sitemap);
-fs.writeFileSync(path.join(RADICE, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${SITO}/sitemap.xml\n`);
+fs.writeFileSync(path.join(RADICE, "robots.txt"), `User-agent: *\nAllow: /\nDisallow: /social/\n\nSitemap: ${SITO}/sitemap.xml\n`);
 console.log("pagine:", generati.length, "indirizzi nella sitemap:", new Set(urls).size);
