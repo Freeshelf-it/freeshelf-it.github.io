@@ -357,6 +357,37 @@ const REPO_SITO = GITHUB_ORG + ".github.io";
    ===================================================================== */
 const PROGRAMMI = [
   {
+    id: "pulisci-audio",
+    nome: "Pulisci Audio",
+    icona: "🎙️",
+    colore: "#0b7a62",
+    categoria: "Video e immagini",
+    stato: "Stabile",
+    piattaforme: ["Browser", "Telefono"],
+    breve: "Togli rumore di fondo, ronzii e rimbombo da vocali, lezioni, podcast e video del telefono. Volume uniforme e pause accorciate, senza caricare nulla.",
+    descrizione: "Carichi un vocale WhatsApp, un MP3, una lezione registrata o un video del telefono: Pulisci Audio toglie il rumore di fondo con una rete neurale (RNNoise), il rimbombo e il ronzio elettrico, porta la voce a un volume uniforme (−16 LUFS, come i podcast) e, se vuoi, accorcia le pause lunghe. Mentre ascolti passi da «Prima» a «Dopo» nello stesso punto e vedi quanto rumore è sparito. Scarichi in MP3, M4A o WAV; per i video cambia solo l'audio e il video resta identico, senza perdere qualità.",
+    requisiti: [
+      "Un file audio o video con una voce (MP3, M4A, WAV, OGG, vocali WhatsApp, MP4, MOV)",
+      "Un browser aggiornato, meglio Chrome o Edge"
+    ],
+    passi: [
+      "Premi <b>Usa ora</b> e scegli il file, oppure trascinalo nella pagina",
+      "Aspetta qualche secondo: la pulizia parte da sola",
+      "Ascolta e passa da <b>Prima</b> a <b>Dopo</b> per sentire la differenza",
+      "Se serve, cambia il livello del rumore o attiva volume uniforme e pause accorciate",
+      "Scegli il formato e premi <b>Scarica il file pulito</b>"
+    ],
+    limiti: [
+      "Funziona sulla voce: su musica o suoni particolari può togliere anche parti utili",
+      "Non separa due voci che parlano insieme",
+      "I file molto lunghi richiedono qualche minuto e molta memoria"
+    ],
+    avviso: "",
+    licenza: "MIT",
+    repo: "pulisci-audio",
+    app: "https://freeshelf-it.github.io/pulisci-audio/"
+  },
+  {
     id: "registra-schermo",
     nome: "Registra Schermo",
     icona: "🔴",
