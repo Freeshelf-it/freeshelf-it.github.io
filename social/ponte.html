@@ -1,0 +1,12 @@
+<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>FreeShelf – invio video</title></head>
+<body style="font-family:system-ui;padding:30px">Preparo il video per la pubblicazione…
+<script>
+// Passa un video di FreeShelf alla finestra che ha aperto questa pagina (per pubblicarlo sui profili FreeShelf).
+(async () => {
+  const f = new URLSearchParams(location.search).get("f");
+  if (!/^[a-z0-9-]+\.mp4$/.test(f || "") || !window.opener) return;
+  const dati = await (await fetch(f)).arrayBuffer();
+  window.opener.postMessage({ freeshelfVideo: f, dati }, "*", [dati]);
+  document.body.textContent = "Fatto, puoi chiudere questa scheda.";
+})();
+</script></body></html>

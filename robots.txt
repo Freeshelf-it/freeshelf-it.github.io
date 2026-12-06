@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /social/
 
 Sitemap: https://freeshelf-it.github.io/sitemap.xml
