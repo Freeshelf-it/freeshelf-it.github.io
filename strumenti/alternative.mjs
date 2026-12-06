@@ -88,6 +88,11 @@ const TESTI = {
     perche: "Chi ha pagato la spesa, chi deve quanto a chi: Conti di Casa tiene i conti di coinquilini, famiglia e viaggi tra amici, si condivide con un link e non chiede di iscriversi.",
     quando: "Splitwise conviene se volete vedere le spese aggiornate in tempo reale su tutti i telefoni senza rimandarvi il link."
   },
+  "mappe-concettuali": {
+    slug: "mindomo", chi: "Mindomo Premium", cerca: "fare mappe concettuali e mentali per studiare",
+    perche: "Con Mindomo gratis hai poche mappe; per farne quante vuoi serve l'abbonamento. Mappe Concettuali non ha limiti, crea la mappa dagli appunti, ha i caratteri per la dislessia e la lettura ad alta voce, e scarica il PDF senza filigrana.",
+    quando: "Mindomo resta comodo se devi lavorare sulla stessa mappa insieme ad altri in tempo reale o ti servono i diagrammi di Gantt."
+  },
   "separa-voce": {
     slug: "moises", chi: "Moises Premium", cerca: "togliere la voce da una canzone e fare basi per karaoke",
     perche: "Con Moises gratis hai poche separazioni al mese; per usarlo davvero serve l'abbonamento. Separa Voce divide voce, batteria, basso e strumenti senza limiti, con un mixer, il rallentatore e l'esportazione in MP3, e il brano non viene caricato su nessun server.",
